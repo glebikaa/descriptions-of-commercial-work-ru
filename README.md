@@ -70,6 +70,9 @@
 ![WebSocket](https://img.shields.io/badge/WebSocket-010101?style=for-the-badge&logo=websocket&logoColor=white)
 ![pnpm](https://img.shields.io/badge/pnpm-8.0-F69220?style=for-the-badge&logo=pnpm&logoColor=white)
 
+---
+
+---
 
 ### 📌 Проект
 **Операционная система для кассовых и ценностных хранилищ**  
@@ -79,6 +82,8 @@
 **НСИ** — валюты, номиналы, счета, документы, типы операций, оргструктура, оборудование...
 **Администратор** — пользователи, роли, разрешения, аудит, мониторинг системы...
 **Отчёты** — параметрическая генерация документов (PDF / Office(docs))
+
+---
 
 ### 🚀 Ключевой вклад
 
