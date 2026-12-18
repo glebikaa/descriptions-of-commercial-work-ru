@@ -3,6 +3,74 @@
 ## 🏢 ( ### компания *** (nda) ###  ) 
 **Frontend-разработчик (React / TypeScript)**
 
+## 📌 Проект
+**Система управления городской трамвайной сетью и подвижным составом**  
+Крупное SPA с интерактивной картой для управления инфраструктурой, парком техники и администрированием в едином приложении:
+
+- **Интерактивная карта** — общая карта сети с отображением транспорта, линий, маршрутов и инфраструктуры в реальном времени; взаимодействие с элементами и получение детализированной информации о состоянии системы и её элементов
+- **Мониторинг и нотификация** — информация в реальном времени через WebSocket, история событий, отчёт о действиях в системе и детализация взаимодействий пользователей с системой
+- **Инфраструктура и маршруты** — участки, петли, депо, стрелки и тупики, остановки, линии и маршруты: создание, редактирование, просмотр и управление связями между элементами системы
+- **Подвижной состав и НСИ** — депо, трамваи, вагоны, справочники (модели вагонов), назначение водителей/операторов на трамваи
+- **Расписание** — создание, редактирование, просмотр, настройка и управление системой согласно расписанию
+- **Администрирование и аудит** — пользователи, роли, гибкий RBAC с разграничением по депо, журнал аудита и история изменений сущностей
+
+---
+
+## 🚀 Ключевой вклад
+
+### Карта как архитектурный слой
+
+- Спроектировал и изолировал адаптер поверх OpenLayers (`shared/lib/map`) с декларативным React API — вся работа с `ol` инкапсулирована в `shared` и не протекает в `features/widgets`
+- Реализовал переиспользуемые примитивы карты: базовые, точечные и линейные слои, стилевые токены, автофокус на объектах, закреплённые и hover-тултипы, отображение координат курсора и индикацию загрузки тайлов
+- Разработал интерактивные сценарии редактирования на карте: перетаскивание точек с динамическим обновлением связанных линий, постановку точек и синхронизацию карты с формами станций, линий, участков пути, маршрутов, стрелок, тупиков, депо и других сущностей — с учётом особенностей каждой сущности
+
+### FSD, контракты и доменная логика
+
+- Реализовал полноценные FSD-срезы (`entities` / `features` / `widgets` / `pages`) для станций, линий, участков пути, маршрутов, депо, трамваев, вагонов, справочников НСИ, пользователей и ролей
+- Настроил Zod-контракты API, хуки TanStack Query и доменную бизнес-логику: правила для типов маршрутов и последовательности станций, ограничение выбора трамваев и операторов в рамках депо
+- Настроил WebSocket-канал для мониторинга и нотификаций в реальном времени: подписка на события системы, обновление состояния элементов карты и уведомления пользователя
+- Покрыл permissions все разделы; внедрил гранулярную проверку прав на уровне роутов (TanStack Router), режимов просмотра/редактирования и действий в таблицах, включая скоуп по депо
+
+### UI-кит, таблицы и формы
+
+- Развил внутренний UI-кит поверх Mantine (`UIDataTable`, контролируемые обёртки полей форм, шаблоны карточек/модалок, витрина `/uikit`)
+- Реализовал продвинутые таблицы на TanStack Table: сохранение настроек колонок, сортировка, фильтрация, пагинация, выбор строк и массовое удаление (batch-операции)
+- Унифицировал работу с формами через собственный хук `useAppForm` (React Hook Form + Zod) и подтверждение при несохранённых изменениях; синхронизировал фильтры, поиск и режимы редактирования с URL
+
+### RBAC, аудит и история изменений
+
+- Внедрил управление пользователями (создание, редактирование, блокировка/разблокировка) и групповое управление правами ролей
+- Разработал журнал аудита и просмотр истории сущностей с таблицей изменённых полей
+
+---
+
+## 🎯 Ключевая направленность
+
+> Enterprise GIS SPA · Feature-Sliced Design · Архитектура адаптера карт · RBAC и аудит  
+> Продуктовая логика, где точность пространственных данных и границы прав доступа напрямую влияют на конфигурацию транспортной сети и работу парка
+
+---
+
+## 🛠 Технологический стек
+
+![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-5.0-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Feature-Sliced](https://img.shields.io/badge/Feature_Sliced-0A1E3F?style=for-the-badge&logo=feature-sliced&logoColor=white)
+![OpenLayers](https://img.shields.io/badge/OpenLayers-1F6B75?style=for-the-badge&logo=openlayers&logoColor=white)
+![Mantine](https://img.shields.io/badge/Mantine-7.0-339AF0?style=for-the-badge&logo=mantine&logoColor=white)
+![TanStack Query](https://img.shields.io/badge/TanStack_Query-5.0-FF4154?style=for-the-badge&logo=reactquery&logoColor=white)
+![TanStack Router](https://img.shields.io/badge/TanStack_Router-1.0-FFB443?style=for-the-badge&logo=reactrouter&logoColor=white)
+![TanStack Table](https://img.shields.io/badge/TanStack_Table-8.0-FF4154?style=for-the-badge&logo=reacttable&logoColor=white)
+![React Hook Form](https://img.shields.io/badge/React_Hook_Form-7.0-EC5990?style=for-the-badge&logo=reacthookform&logoColor=white)
+![Zod](https://img.shields.io/badge/Zod-3.0-3E67B1?style=for-the-badge&logo=zod&logoColor=white)
+![Axios](https://img.shields.io/badge/Axios-1.6-5A29E4?style=for-the-badge&logo=axios&logoColor=white)
+![Zustand](https://img.shields.io/badge/Zustand-4.0-764ABC?style=for-the-badge&logo=zustand&logoColor=white)
+![Day.js](https://img.shields.io/badge/Day.js-2.0-FF5F00?style=for-the-badge&logo=dayjs&logoColor=white)
+![WebSocket](https://img.shields.io/badge/WebSocket-010101?style=for-the-badge&logo=websocket&logoColor=white)
+![pnpm](https://img.shields.io/badge/pnpm-8.0-F69220?style=for-the-badge&logo=pnpm&logoColor=white)
+
+
 ### 📌 Проект
 **Операционная система для кассовых и ценностных хранилищ**  
 Крупномасштабное SPA для ***, объединяющее четыре рабочих пространства в одном приложении:
